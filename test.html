@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>YELLOW FORT FOREVER</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#050505;
+  color:white;
+  overflow:hidden;
+  font-family:Arial, sans-serif;
+}
+ body:hover{
+    cursor:grab;
+ }
+
+/* CANVASES */
+canvas{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+#snow{z-index:1}
+#confetti{z-index:3}
+
+/* RAINBOW TEXT BACKGROUND */
+.bg-text{
+  position:fixed;
+  inset:0;
+  font-size:6vw;
+  font-weight:900;
+  text-transform:uppercase;
+  line-height:1.2;
+  background:linear-gradient(
+    90deg,
+    red, orange, yellow, green, cyan, blue, violet, red
+  );
+  background-size:400% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  opacity:0.18;
+  animation:rainbowMove 15s linear infinite;
+  white-space:pre;
+  z-index:2;
+}
+
+@keyframes rainbowMove{
+  from{background-position:0%}
+  to{background-position:400%}
+}
+
+/* FOREGROUND TEXT */
+.center-text{
+  position:absolute;
+  top:10%;
+  width:100%;
+  text-align:center;
+  z-index:5;
+}
+
+.center-text h1{
+  font-size:4rem;
+  letter-spacing:4px;
+}
+
+.center-text h2{
+  margin-top:10px;
+  font-weight:300;
+  opacity:0.9;
+}
+
+/* APOLOGY + RESPECT */
+.message{
+  position:absolute;
+  top:28%;
+  width:100%;
+  text-align:center;
+  z-index:5;
+  padding:0 20px;
+}
+
+.message p{
+  max-width:700px;
+  margin:18px auto;
+  line-height:1.7;
+  opacity:0.9;
+}
+
+.message .sorry{
+  font-size:1.2rem;
+}
+
+.message .respect{
+  font-style:italic;
+  opacity:0.85;
+}
+
+/* STAGE */
+.stage{
+  position:absolute;
+  bottom:60px;
+  width:100%;
+  height:40vh;
+  /* background:linear-gradient(#111,#000); */
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  gap:40px;
+  padding-bottom:30px;
+  z-index:4;
+}
+
+/* MUSICIAN */
+.musician{
+  width:80px;
+  animation:sway 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes sway{
+  from{transform:translateY(0)}
+  to{transform:translateY(-10px)}
+}
+
+.head{
+  width:30px;
+  height:30px;
+  background:#f2c9a0;
+  border-radius:50%;
+  margin:0 auto 4px;
+}
+
+.body{
+  z-index: 10000;
+  width:55px;
+  height:95px;
+  border-radius: 20px;
+  background:#f5c400;
+  margin:0 auto;
+  text-align:center;
+  font-size:10px;
+  font-weight:bold;
+  color:#000;
+  padding-top:18px;
+  position:relative;
+}
+
+.legs{
+  display:flex;
+  justify-content:space-between;
+  width:40px;
+  margin:0 auto;
+}
+
+.leg{
+  width:8px;
+  height:30px;
+  background:#333;
+}
+
+/* ARMS */
+.arm{
+  position:absolute;
+  width:28px;
+  height:6px;
+  background:#f2c9a0;
+  top:18px;
+  animation:armPlay 1s ease-in-out infinite alternate;
+}
+
+.arm.left{left:-24px}
+.arm.right{right:-24px}
+
+@keyframes armPlay{
+  from{transform:rotate(-15deg)}
+  to{transform:rotate(15deg)}
+}
+
+/* GUITAR */
+.guitar{
+  width:30px;
+  height:12px;
+  background:#8b5a2b;
+  border-radius:6px;
+  position:absolute;
+  right:-30px;
+  top:22px;
+}
+
+/* FOOTER */
+footer{
+  position:absolute;
+  bottom:10px;
+  width:100%;
+  text-align:center;
+  font-size:0.9rem;
+  opacity:0.6;
+  z-index:5;
+}
+.yf-footer{
+  position:absolute;
+  bottom:10px;
+  width:100%;
+  text-align:center;
+  font-size:0.9rem;
+  opacity:0.65;
+  z-index:5;
+}
+.yf-footer p{
+  margin-bottom:6px;
+  letter-spacing:0.5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="snow"></canvas>
+<canvas id="confetti"></canvas>
+
+<div class="bg-text">
+YELLOW FORT FOREVER   YELLOW FORT FOREVER   YELLOW FORT FOREVER
+YELLOW FORT FOREVER   YELLOW FORT FOREVER   YELLOW FORT FOREVER
+YELLOW FORT FOREVER   YELLOW FORT FOREVER   YELLOW FORT FOREVER
+</div>
+
+<div class="center-text">
+  <h1 style="color: yellow;">YELLOW FORT FOREVER</h1>
+</div>
+
+<div class="message">
+  <p class="sorry">
+    I’m sorry for the mistakes I made and the moments I didn’t handle right.<br>
+    This comes from reflection, not excuses.
+  </p>
+  <p class="respect">
+    Respect always — Sreyan, Suhaan, Eric, Sparsh.
+  </p>
+</div>
+
+<div class="stage">
+  <!-- 5 MUSICIANS -->
+  <div class="musician"><div class="head"></div><div class="body">YELLOW<br>FORT<div class="arm left"></div><div class="arm right"></div><div class="guitar"></div></div><div class="legs"><div class="leg"></div><div class="leg"></div></div></div>
+  <div class="musician"><div class="head"></div><div class="body">YELLOW<br>FORT<div class="arm left"></div><div class="arm right"></div></div><div class="legs"><div class="leg"></div><div class="leg"></div></div></div>
+  <div class="musician"><div class="head"></div><div class="body">YELLOW<br>FORT<div class="arm left"></div><div class="arm right"></div><div class="guitar"></div></div><div class="legs"><div class="leg"></div><div class="leg"></div></div></div>
+  <div class="musician"><div class="head"></div><div class="body">YELLOW<br>FORT<div class="arm left"></div><div class="arm right"></div></div><div class="legs"><div class="leg"></div><div class="leg"></div></div></div>
+  <div class="musician"><div class="head"></div><div class="body">YELLOW<br>FORT<div class="arm left"></div><div class="arm right"></div><div class="guitar"></div></div><div class="legs"><div class="leg"></div><div class="leg"></div></div></div>
+</div>
+
+<footer class="yf-footer">
+  <p>
+    Some bonds don’t break, they evolve.
+  </p>
+  <span>
+    © <span id="year"></span> YELLOW FORT. All rights reserved.
+  </span>
+</footer>
+
+<script>
+/* SNOW */
+const snow=document.getElementById('snow');
+const sctx=snow.getContext('2d');
+let sw,sh,flakes=[];
+function resize(){
+  sw=snow.width=window.innerWidth;
+  sh=snow.height=window.innerHeight;
+}
+resize(); window.onresize=resize;
+
+for(let i=0;i<200;i++){
+  flakes.push({x:Math.random()*sw,y:Math.random()*sh,r:Math.random()*2+1,v:Math.random()*1+0.5});
+}
+function snowFall(){
+  sctx.clearRect(0,0,sw,sh);
+  flakes.forEach(f=>{
+    f.y+=f.v;
+    if(f.y>sh)f.y=0;
+    sctx.fillStyle="white";
+    sctx.beginPath();
+    sctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+    sctx.fill();
+  });
+  requestAnimationFrame(snowFall);
+}
+snowFall();
+
+/* CONFETTI */
+const conf=document.getElementById('confetti');
+const cctx=conf.getContext('2d');
+conf.width=window.innerWidth; conf.height=window.innerHeight;
+let confetti=[];
+for(let i=0;i<150;i++){
+  confetti.push({x:conf.width/2,y:conf.height/2,vx:(Math.random()-0.5)*10,vy:(Math.random()-1)*10,o:1,c:Math.random()>.5?'#f5c400':'#fff'});
+}
+function confettiAnim(){
+  cctx.clearRect(0,0,conf.width,conf.height);
+  confetti.forEach(p=>{
+    p.vy+=0.2; p.x+=p.vx; p.y+=p.vy; p.o-=0.01;
+    cctx.globalAlpha=p.o;
+    cctx.fillStyle=p.c;
+    cctx.fillRect(p.x,p.y,4,4);
+  });
+}
+let t=setInterval(confettiAnim,16);
+setTimeout(()=>clearInterval(t),3000);
+</script>
+
+</body>
+</html>
